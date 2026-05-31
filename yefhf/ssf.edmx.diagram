@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3cf32c40589e4dc898a52795dadbd9ba" Name="Diagram1">
+        <EntityTypeShape EntityType="ssfModel.adresa_dostavki" Width="1.5" PointX="0.75" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.edinicizmer" Width="1.5" PointX="0.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.gorod" Width="1.5" PointX="1.5" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.kategortovara" Width="1.5" PointX="0.75" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.naimtovara" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.polzovatel" Width="1.5" PointX="0.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.postavchik" Width="1.5" PointX="0.75" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.proizvod" Width="1.5" PointX="0.75" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.spisok" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.status_zakaza" Width="1.5" PointX="0.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.user_roles" Width="1.5" PointX="1.5" PointY="25.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.vseostalnoe" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.zakazi" Width="1.5" PointX="3" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ssfModel.artikul_zakaza" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <AssociationConnector Association="ssfModel.FK__adresa_do__gorod__123EB7A3" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__zakazi__adress_p__25518C17" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__vseostaln__edini__01142BA1" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__vseostaln__kateg__03F0984C" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__vseostaln__naimt__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__polzovate__user___0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__zakazi__polzovat__2645B050" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__vseostaln__posta__02084FDA" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__vseostaln__proiz__02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__zakazi__status_z__2739D489" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__artikul_z__artik__2A164134" ManuallyRouted="false" />
+        <AssociationConnector Association="ssfModel.FK__artikul_z__id_za__29221CFB" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

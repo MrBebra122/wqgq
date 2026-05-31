@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище ssfModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="adresa_dostavki">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="indexdostavki" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="gorod" Type="int" Nullable="false" />
+    <Property Name="ulica" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="dome" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "ssf.dbo.artikul_zakaza" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="artikul_zakaza">
+    <Key>
+      <PropertyRef Name="id_zakaza" />
+      <PropertyRef Name="kolvo" />
+      <PropertyRef Name="artikul_zakaza" />
+    </Key>
+    <Property Name="id_zakaza" Type="int" Nullable="false" />
+    <Property Name="kolvo" Type="int" Nullable="false" />
+    <Property Name="artikul_zakaza" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="edinicizmer">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="edinicizmer" Type="varchar" MaxLength="5" />
+  </EntityType>
+  <EntityType Name="gorod">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="gorod" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="kategortovara">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="kategortovara" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="naimtovara">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="naimtovara" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="polzovatel">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="user_roles" Type="int" Nullable="false" />
+    <Property Name="secondname" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="firstname" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="otchestvo" Type="varchar" MaxLength="20" />
+    <Property Name="logins" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="parol" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="postavchik">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="edinicizmer" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="proizvod">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="proizvod" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="spisok">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="status_zakaza">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="status_zakaza" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="user_roles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="user_roles" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="vseostalnoe">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="artikle" Type="varchar" MaxLength="6" Nullable="false" />
+    <Property Name="naimtovara" Type="int" Nullable="false" />
+    <Property Name="edinicizmer" Type="int" Nullable="false" />
+    <Property Name="cena" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="postavchik" Type="int" Nullable="false" />
+    <Property Name="proizvod" Type="int" Nullable="false" />
+    <Property Name="kategortovara" Type="int" Nullable="false" />
+    <Property Name="skidka" Type="int" Nullable="false" />
+    <Property Name="kolvonasklade" Type="int" Nullable="false" />
+    <Property Name="opisanietovara" Type="text" Nullable="false" />
+    <Property Name="photo" Type="text" />
+  </EntityType>
+  <EntityType Name="zakazi">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="data_zakaza" Type="date" Nullable="false" />
+    <Property Name="data_dostavki" Type="date" Nullable="false" />
+    <Property Name="adress_punkta_vidachi" Type="int" Nullable="false" />
+    <Property Name="polzovatel" Type="int" Nullable="false" />
+    <Property Name="kod_dlia_poluch" Type="int" Nullable="false" />
+    <Property Name="status_zakaza" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__adresa_do__gorod__123EB7A3">
+    <End Role="gorod" Type="Self.gorod" Multiplicity="1" />
+    <End Role="adresa_dostavki" Type="Self.adresa_dostavki" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="gorod">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="adresa_dostavki">
+        <PropertyRef Name="gorod" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__artikul_z__artik__2A164134">
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="1" />
+    <End Role="artikul_zakaza" Type="Self.artikul_zakaza" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="vseostalnoe">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="artikul_zakaza">
+        <PropertyRef Name="artikul_zakaza" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__artikul_z__id_za__29221CFB">
+    <End Role="zakazi" Type="Self.zakazi" Multiplicity="1" />
+    <End Role="artikul_zakaza" Type="Self.artikul_zakaza" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="zakazi">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="artikul_zakaza">
+        <PropertyRef Name="id_zakaza" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__polzovate__user___0D7A0286">
+    <End Role="user_roles" Type="Self.user_roles" Multiplicity="1" />
+    <End Role="polzovatel" Type="Self.polzovatel" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="user_roles">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="polzovatel">
+        <PropertyRef Name="user_roles" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__vseostaln__edini__01142BA1">
+    <End Role="edinicizmer" Type="Self.edinicizmer" Multiplicity="1" />
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="edinicizmer">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="vseostalnoe">
+        <PropertyRef Name="edinicizmer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__vseostaln__kateg__03F0984C">
+    <End Role="kategortovara" Type="Self.kategortovara" Multiplicity="1" />
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="kategortovara">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="vseostalnoe">
+        <PropertyRef Name="kategortovara" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__vseostaln__naimt__00200768">
+    <End Role="naimtovara" Type="Self.naimtovara" Multiplicity="1" />
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="naimtovara">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="vseostalnoe">
+        <PropertyRef Name="naimtovara" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__vseostaln__posta__02084FDA">
+    <End Role="postavchik" Type="Self.postavchik" Multiplicity="1" />
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="postavchik">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="vseostalnoe">
+        <PropertyRef Name="postavchik" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__vseostaln__proiz__02FC7413">
+    <End Role="proizvod" Type="Self.proizvod" Multiplicity="1" />
+    <End Role="vseostalnoe" Type="Self.vseostalnoe" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="proizvod">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="vseostalnoe">
+        <PropertyRef Name="proizvod" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__zakazi__adress_p__25518C17">
+    <End Role="adresa_dostavki" Type="Self.adresa_dostavki" Multiplicity="1" />
+    <End Role="zakazi" Type="Self.zakazi" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="adresa_dostavki">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="zakazi">
+        <PropertyRef Name="adress_punkta_vidachi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__zakazi__polzovat__2645B050">
+    <End Role="polzovatel" Type="Self.polzovatel" Multiplicity="1" />
+    <End Role="zakazi" Type="Self.zakazi" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="polzovatel">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="zakazi">
+        <PropertyRef Name="polzovatel" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__zakazi__status_z__2739D489">
+    <End Role="status_zakaza" Type="Self.status_zakaza" Multiplicity="1" />
+    <End Role="zakazi" Type="Self.zakazi" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="status_zakaza">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="zakazi">
+        <PropertyRef Name="status_zakaza" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище ssfModelContainer">
+    <EntitySet Name="adresa_dostavki" EntityType="Self.adresa_dostavki" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="edinicizmer" EntityType="Self.edinicizmer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="gorod" EntityType="Self.gorod" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="kategortovara" EntityType="Self.kategortovara" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="naimtovara" EntityType="Self.naimtovara" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="polzovatel" EntityType="Self.polzovatel" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="postavchik" EntityType="Self.postavchik" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="proizvod" EntityType="Self.proizvod" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="spisok" EntityType="Self.spisok" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="status_zakaza" EntityType="Self.status_zakaza" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="user_roles" EntityType="Self.user_roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="vseostalnoe" EntityType="Self.vseostalnoe" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="zakazi" EntityType="Self.zakazi" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="artikul_zakaza" EntityType="Self.artikul_zakaza" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [artikul_zakaza].[id_zakaza] AS [id_zakaza], 
+    [artikul_zakaza].[kolvo] AS [kolvo], 
+    [artikul_zakaza].[artikul_zakaza] AS [artikul_zakaza]
+    FROM [dbo].[artikul_zakaza] AS [artikul_zakaza]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK__adresa_do__gorod__123EB7A3" Association="Self.FK__adresa_do__gorod__123EB7A3">
+      <End Role="gorod" EntitySet="gorod" />
+      <End Role="adresa_dostavki" EntitySet="adresa_dostavki" />
+    </AssociationSet>
+    <AssociationSet Name="FK__artikul_z__artik__2A164134" Association="Self.FK__artikul_z__artik__2A164134">
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+      <End Role="artikul_zakaza" EntitySet="artikul_zakaza" />
+    </AssociationSet>
+    <AssociationSet Name="FK__artikul_z__id_za__29221CFB" Association="Self.FK__artikul_z__id_za__29221CFB">
+      <End Role="zakazi" EntitySet="zakazi" />
+      <End Role="artikul_zakaza" EntitySet="artikul_zakaza" />
+    </AssociationSet>
+    <AssociationSet Name="FK__polzovate__user___0D7A0286" Association="Self.FK__polzovate__user___0D7A0286">
+      <End Role="user_roles" EntitySet="user_roles" />
+      <End Role="polzovatel" EntitySet="polzovatel" />
+    </AssociationSet>
+    <AssociationSet Name="FK__vseostaln__edini__01142BA1" Association="Self.FK__vseostaln__edini__01142BA1">
+      <End Role="edinicizmer" EntitySet="edinicizmer" />
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+    </AssociationSet>
+    <AssociationSet Name="FK__vseostaln__kateg__03F0984C" Association="Self.FK__vseostaln__kateg__03F0984C">
+      <End Role="kategortovara" EntitySet="kategortovara" />
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+    </AssociationSet>
+    <AssociationSet Name="FK__vseostaln__naimt__00200768" Association="Self.FK__vseostaln__naimt__00200768">
+      <End Role="naimtovara" EntitySet="naimtovara" />
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+    </AssociationSet>
+    <AssociationSet Name="FK__vseostaln__posta__02084FDA" Association="Self.FK__vseostaln__posta__02084FDA">
+      <End Role="postavchik" EntitySet="postavchik" />
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+    </AssociationSet>
+    <AssociationSet Name="FK__vseostaln__proiz__02FC7413" Association="Self.FK__vseostaln__proiz__02FC7413">
+      <End Role="proizvod" EntitySet="proizvod" />
+      <End Role="vseostalnoe" EntitySet="vseostalnoe" />
+    </AssociationSet>
+    <AssociationSet Name="FK__zakazi__adress_p__25518C17" Association="Self.FK__zakazi__adress_p__25518C17">
+      <End Role="adresa_dostavki" EntitySet="adresa_dostavki" />
+      <End Role="zakazi" EntitySet="zakazi" />
+    </AssociationSet>
+    <AssociationSet Name="FK__zakazi__polzovat__2645B050" Association="Self.FK__zakazi__polzovat__2645B050">
+      <End Role="polzovatel" EntitySet="polzovatel" />
+      <End Role="zakazi" EntitySet="zakazi" />
+    </AssociationSet>
+    <AssociationSet Name="FK__zakazi__status_z__2739D489" Association="Self.FK__zakazi__status_z__2739D489">
+      <End Role="status_zakaza" EntitySet="status_zakaza" />
+      <End Role="zakazi" EntitySet="zakazi" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
